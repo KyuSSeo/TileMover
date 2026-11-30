@@ -1,4 +1,4 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 
 public class TileObjectHandler : MonoBehaviour
 {
@@ -8,11 +8,11 @@ public class TileObjectHandler : MonoBehaviour
     public void BuildObstacle(Tile targetTile)
     {
         Point point = targetTile.pos;
-        Debug.Log($"BuildObstacle ½ÇÇàµÊ {point.x}, {point.y}");
+        Debug.Log($"BuildObstacle ì‹¤í–‰ë¨ {point.x}, {point.y}");
         
         if (targetTile.content != null)
         {
-            Debug.LogWarning("Å¸ÀÏÀÌ ÀÌ¹Ì Á¡À¯ÁßÀÔ´Ï´Ù.");
+            Debug.LogWarning("íƒ€ì¼ì´ ì´ë¯¸ ì ìœ ì¤‘ì…ë‹ˆë‹¤.");
             return;
         }
 
@@ -27,10 +27,10 @@ public class TileObjectHandler : MonoBehaviour
     {
         if (targetTile.content == null)
         {
-            Debug.LogWarning("Å¸ÀÏÀÌ ÀÌ¹Ì ºñ¾îÀÖ½À´Ï´Ù.");
+            Debug.LogWarning("íƒ€ì¼ì´ ì´ë¯¸ ë¹„ì–´ìˆìŠµë‹ˆë‹¤.");
         }
         Point point = targetTile.pos;
-        Debug.Log($"RemoveObstacle ½ÇÇàµÊ {point.x}, {point.y}");
+        Debug.Log($"RemoveObstacle ì‹¤í–‰ë¨ {point.x}, {point.y}");
         Obstacle obj = targetTile.content.GetComponent<Obstacle>();
         if (obj != null) 
         {
@@ -38,7 +38,7 @@ public class TileObjectHandler : MonoBehaviour
         }
         else 
         {
-            Debug.LogWarning("Àß¸øµÈ Å¸°Ù ¼³Á¤");
+            Debug.LogWarning("ì˜ëª»ëœ íƒ€ê²Ÿ ì„¤ì •");
         }
     }
 }

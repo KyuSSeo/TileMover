@@ -1,4 +1,4 @@
-using UnityEngine;
+Ôªøusing UnityEngine;
 using System.Collections;
 using System.Collections.Generic;
 
@@ -28,7 +28,7 @@ public class ActionSelectionState : BaseAbilityMenuState
         abilityMenuPanelController.MenuShow(menuTitle, menuOptions);
     }
 
-    // ºº∫Œ «‡µø √ﬂ∞°
+    // ÏÑ∏Î∂Ä ÌñâÎèô Ï∂îÍ∞Ä
     protected override void Confirm()
     {
         Debug.Log("Action Confirm");

@@ -1,14 +1,14 @@
-using System.Collections.Generic;
+ï»¿using System.Collections.Generic;
 using UnityEngine;
 
 public class MapData : ScriptableObject
 {
-    // Å¸ÀÏ Á¤º¸ (ÁÂÇ¥, Å¸ÀÏ Å¸ÀÔ)
+    // íƒ€ì¼ ì •ë³´ (ì¢Œí‘œ, íƒ€ì¼ íƒ€ì…)
     public List<Vector3> tiles;
-    // Å¸ÀÏ À§ ¿ÀºêÁ§Æ® Á¤º¸ ex) ÁöÇüÁö¹°
+    // íƒ€ì¼ ìœ„ ì˜¤ë¸Œì íŠ¸ ì •ë³´ ex) ì§€í˜•ì§€ë¬¼
     public List<Vector3> PlaceObject;
-    // À¯´Ö ½ºÆùÁöÁ¡ 
+    // ìœ ë‹› ìŠ¤í°ì§€ì  
     public List<Vector3> spawnPoints;
-    // ¸ñÀûÁö
+    // ëª©ì ì§€
     public Vector3 goalPoint;
 }

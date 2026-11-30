@@ -1,6 +1,6 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 
-//Å¸ÀÏ È¿°ú¸¦ »ó¼Ó¹Ş´Â ¸ñÀûÁö È¿°ú
+//íƒ€ì¼ íš¨ê³¼ë¥¼ ìƒì†ë°›ëŠ” ëª©ì ì§€ íš¨ê³¼
 public class GoalPoint : TileEffect
 {
     public override void OnUnitEnter(Unit unit)
@@ -13,7 +13,7 @@ public class GoalPoint : TileEffect
 
     public bool GameEnd()
     {
-        Debug.Log($"°ÔÀÓ Á¾·áÁ¶°Ç ¸¸Á·");
+        Debug.Log($"ê²Œì„ ì¢…ë£Œì¡°ê±´ ë§Œì¡±");
         return true;
     }
 }

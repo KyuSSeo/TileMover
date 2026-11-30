@@ -1,4 +1,4 @@
-using System;
+ï»¿using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -36,25 +36,25 @@ public class Board : MonoBehaviour
         {
             for (int i = 0; i < data.PlaceObject.Count; ++i)
             {
-                // ÁÂÇ¥ ¼³Á¤
+                // ì¢Œí‘œ ì„¤ì •
                 int x = (int)data.PlaceObject[i].x;
                 int z = (int)data.PlaceObject[i].z;
                 Point pos = new Point(x, z);
 
                 Tile targetTile = GetTile(pos);
 
-                // ¿¹¿Ü Ã³¸®
+                // ì˜ˆì™¸ ì²˜ë¦¬
                 if (targetTile == null || targetTile.content != null)
                 {
-                    UnityEngine.Debug.LogWarning($"ÁöÇüÁö¹° Áßº¹/¿À·ù ({x}, {z})");
+                    UnityEngine.Debug.LogWarning($"ì§€í˜•ì§€ë¬¼ ì¤‘ë³µ/ì˜¤ë¥˜ ({x}, {z})");
                     continue;
                 }
 
-                // »ı¼º
+                // ìƒì„±
                 GameObject instance = Instantiate(wallPrefab) as GameObject;
                 Obstacle obj = instance.GetComponent<Obstacle>();
 
-                // Å¸ÀÏ Á¡À¯ ¼³Á¤
+                // íƒ€ì¼ ì ìœ  ì„¤ì •
                 obj.Place(targetTile);
                 obj.DirMatch();
             }
@@ -109,17 +109,17 @@ public class Board : MonoBehaviour
 
         while (openList.Count > 0)
         {
-            // °¡Àå °¡±î¿î Å¸ÀÏ Á¤·Ä
+            // ê°€ì¥ ê°€ê¹Œìš´ íƒ€ì¼ ì •ë ¬
             openList.Sort((x, y) => x.distance.CompareTo(y.distance));
 
             Tile t = openList[0];
             openList.RemoveAt(0);
 
-            // °á°ú ¸®½ºÆ®¿¡ ¾øÀ¸¸é Ãß°¡
+            // ê²°ê³¼ ë¦¬ìŠ¤íŠ¸ì— ì—†ìœ¼ë©´ ì¶”ê°€
             if (!retValue.Contains(t))
                 retValue.Add(t);
 
-            // ¿¬°áµÈ ³ëµå ¹æ¹®
+            // ì—°ê²°ëœ ë…¸ë“œ ë°©ë¬¸
             for (int i = 0; i < 4; ++i)
             {
                 Tile next = GetTile(t.pos + dirs[i]);
@@ -127,16 +127,16 @@ public class Board : MonoBehaviour
                 if (next == null || !addTile(t, next))
                     continue;
 
-                // ¿¬°áµÈ ³ëµåÀÇ ºñ¿ëÀº ±âÁ¸ ºñ¿ë +1·Î °»½Å
-                //(±âÁ¸) int newCost = t.distance + 1;
+                // ì—°ê²°ëœ ë…¸ë“œì˜ ë¹„ìš©ì€ ê¸°ì¡´ ë¹„ìš© +1ë¡œ ê°±ì‹ 
+                //(ê¸°ì¡´) int newCost = t.distance + 1;
 
-                // ºñ¿ëÀº Å¸ÀÏ Å¸ÀÔ¿¡ µû¶ó °»½Å
+                // ë¹„ìš©ì€ íƒ€ì¼ íƒ€ì…ì— ë”°ë¼ ê°±ì‹ 
                 int newCost = t.distance + next.movementCost;
 
                 if (addTile(t, next))
                 {
 
-                    // °æ·Î °»½Å
+                    // ê²½ë¡œ ê°±ì‹ 
                     if (newCost < next.distance)
                     {
                         next.distance = newCost;

@@ -1,4 +1,4 @@
-using Mono.Cecil;
+ï»¿using Mono.Cecil;
 using UnityEngine;
 
 public class Obstacle : PlaceObject
@@ -18,7 +18,7 @@ public class Obstacle : PlaceObject
         else
         {
             durability--;
-            Debug.Log($"¹èÄ¡ ¿ÀºêÁ§Æ® ³»±¸µµ : {durability}");
+            Debug.Log($"ë°°ì¹˜ ì˜¤ë¸Œì íŠ¸ ë‚´êµ¬ë„ : {durability}");
         }
     }
 }

@@ -1,15 +1,15 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 
 public class Tile : MonoBehaviour
 {
-    //  À§Ä¡¿Í ³ôÀÌ Á¤º¸
+    //  ìœ„ì¹˜ì™€ ë†’ì´ ì •ë³´
     public Point pos;
     public int height = 1;
 
     public GameObject content;
     public TileEffect tileEffect;
 
-    //  ³ôÀÌ Á¤º¸
+    //  ë†’ì´ ì •ë³´
     public const float stepHeight = 1f;
     
     public Vector3 center { get { return new Vector3(pos.x, height * stepHeight, pos.y); } }
@@ -31,7 +31,7 @@ public class Tile : MonoBehaviour
         }
     }
 
-    // °ÔÀÓ Áß ¿ÜºÎ¿¡¼­ Å¸ÀÏ Å¸ÀÔ º¯°æ ±â¼ú »ç¿ëÇßÀ» ¶§ È£ÃâÇÏ±â
+    // ê²Œì„ ì¤‘ ì™¸ë¶€ì—ì„œ íƒ€ì¼ íƒ€ì… ë³€ê²½ ê¸°ìˆ  ì‚¬ìš©í–ˆì„ ë•Œ í˜¸ì¶œí•˜ê¸°
     public void UpdateTile(TileType input)
     {
         tileType = input;
@@ -69,7 +69,7 @@ public class Tile : MonoBehaviour
         }
     }
 
-    //  Å¸ÀÏ º¯Çü
+    //  íƒ€ì¼ ë³€í˜•
     public void Grow()
     {
         height++;
@@ -83,7 +83,7 @@ public class Tile : MonoBehaviour
         Match();
     }
 
-    //  Å¸ÀÏ Á¤º¸ °¡Á®¿À±â
+    //  íƒ€ì¼ ì •ë³´ ê°€ì ¸ì˜¤ê¸°
     public void Load(Point p, int tile)
     {
         pos = p;
@@ -98,7 +98,7 @@ public class Tile : MonoBehaviour
         Load(new Point((int)v.x, (int)v.z), (int)v.y);
     }
 
-    // ½Ã°¢Àû ¾÷µ¥ÀÌÆ®¸¦ À§ÇÑ ÇÔ¼ö
+    // ì‹œê°ì  ì—…ë°ì´íŠ¸ë¥¼ ìœ„í•œ í•¨ìˆ˜
     private void Match()
     {
         float currentHeight = height * stepHeight;

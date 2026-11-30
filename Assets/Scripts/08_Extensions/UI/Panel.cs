@@ -1,11 +1,11 @@
-using DG.Tweening;
+ï»¿using DG.Tweening;
 using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-// UI ¿ÀºêÁ§Æ®¸¦ À§Ä¡½ÃÅ°°í, ¾Ö´Ï¸ŞÀÌ¼ÇÀ¸·Î ÀÌµ¿½ÃÅ°´Â ±â´É Á¦°ø
-// LayoutAnchor ÄÄÆ÷³ÍÆ®¸¦ ¹İµå½Ã ¿ä±¸
+// UI ì˜¤ë¸Œì íŠ¸ë¥¼ ìœ„ì¹˜ì‹œí‚¤ê³ , ì• ë‹ˆë©”ì´ì…˜ìœ¼ë¡œ ì´ë™ì‹œí‚¤ëŠ” ê¸°ëŠ¥ ì œê³µ
+// LayoutAnchor ì»´í¬ë„ŒíŠ¸ë¥¼ ë°˜ë“œì‹œ ìš”êµ¬
 [RequireComponent(typeof(LayoutAnchor))]
 public class Panel : MonoBehaviour
 {

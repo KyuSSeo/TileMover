@@ -1,7 +1,7 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 
 
-// À¯´ÖÀÇ ¹æÇâ
+// ìœ ë‹›ì˜ ë°©í–¥
 public enum Directions
 {
     North = 0,
@@ -10,7 +10,7 @@ public enum Directions
     West  = 3,
 }
 
-// Å¸ÀÏÀÇ ÀÌµ¿ ¼Ò¸ğ°ª
+// íƒ€ì¼ì˜ ì´ë™ ì†Œëª¨ê°’
 public enum TileType
 {
     None = 0,
@@ -20,7 +20,7 @@ public enum TileType
     Swamp = 4,
 }
 
-// ÀÌµ¿ ¾Ë°í¸®Áò Å×½ºÆ®¿ë º¯¼ö
+// ì´ë™ ì•Œê³ ë¦¬ì¦˜ í…ŒìŠ¤íŠ¸ìš© ë³€ìˆ˜
 public enum TilePathFinding
 {
     None = 0,
@@ -35,7 +35,7 @@ public enum PlayerType
     Ai,
 }
 
-// Çàµ¿¿©ºÎ ÆÇ´Ü¿ëµµ
+// í–‰ë™ì—¬ë¶€ íŒë‹¨ìš©ë„
 [System.Flags]
 public enum States
 {

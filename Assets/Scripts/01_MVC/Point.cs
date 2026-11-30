@@ -1,7 +1,7 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 
 
-// 2Â÷¿ø ÁÂÇ¥¸¦ Ç¥ÇöÇÏ±â À§ÇÑ Å¬·¡½º
+// 2ì°¨ì› ì¢Œí‘œë¥¼ í‘œí˜„í•˜ê¸° ìœ„í•œ í´ë˜ìŠ¤
 [System.Serializable]
 public class Point
 {
@@ -9,7 +9,7 @@ public class Point
     public int x;
     public int y;
     /// <summary>
-    /// x, y ÁÂÇ¥ °ªÀ» ¹Ş¾Æ Point °´Ã¼¸¦ ÃÊ±âÈ­ÇÕ´Ï´Ù.
+    /// x, y ì¢Œí‘œ ê°’ì„ ë°›ì•„ Point ê°ì²´ë¥¼ ì´ˆê¸°í™”í•©ë‹ˆë‹¤.
     /// </summary>  
     public Point(int x, int y)
     {
@@ -19,7 +19,7 @@ public class Point
 
 
     /// <summary>
-    /// Å¸ÀÏ a¿Í Å¸ÀÏbÀÇ ÁÂÇ¥¸¦ ºñ±³ÇÏ¿© °°À¸¸é True¸¦ ¹İÈ¯
+    /// íƒ€ì¼ aì™€ íƒ€ì¼bì˜ ì¢Œí‘œë¥¼ ë¹„êµí•˜ì—¬ ê°™ìœ¼ë©´ Trueë¥¼ ë°˜í™˜
     /// </summary>
     /// <param name="a"></param>
     /// <param name="b"></param>
@@ -30,7 +30,7 @@ public class Point
     }
 
     /// <summary>
-    /// Å¸ÀÏ a¿Í Å¸ÀÏbÀÇ ÁÂÇ¥¸¦ ºñ±³ÇÏ¿© ´Ù¸£¸é True¸¦ ¹İÈ¯
+    /// íƒ€ì¼ aì™€ íƒ€ì¼bì˜ ì¢Œí‘œë¥¼ ë¹„êµí•˜ì—¬ ë‹¤ë¥´ë©´ Trueë¥¼ ë°˜í™˜
     /// </summary>
     /// <param name="a"></param>
     /// <param name="b"></param>
@@ -41,7 +41,7 @@ public class Point
     }
 
     /// <summary>
-    /// µÎ Å¸ÀÏÀÇ ÁÂÇ¥¸¦ ´õÇÑ ÁÂÇ¥¸¦ ¹İÈ¯
+    /// ë‘ íƒ€ì¼ì˜ ì¢Œí‘œë¥¼ ë”í•œ ì¢Œí‘œë¥¼ ë°˜í™˜
     /// </summary>
     /// <param name="a"></param>
     /// <param name="b"></param>
@@ -52,7 +52,7 @@ public class Point
     }
 
     /// <summary>
-    /// µÎ Å¸ÀÏÀÇ ÁÂÇ¥¸¦ »« »õ·Î¿î ÁÂÇ¥¸¦ ¹İÈ¯
+    /// ë‘ íƒ€ì¼ì˜ ì¢Œí‘œë¥¼ ëº€ ìƒˆë¡œìš´ ì¢Œí‘œë¥¼ ë°˜í™˜
     /// </summary>
     /// <param name="p1"></param>
     /// <param name="p2"></param>
@@ -63,7 +63,7 @@ public class Point
     }
 
     /// <summary>
-    /// µÎ Å¸ÀÏ »çÀÌ ¸ÇÇØÆ° °Å¸®¸¦ ¹İÈ¯
+    /// ë‘ íƒ€ì¼ ì‚¬ì´ ë§¨í•´íŠ¼ ê±°ë¦¬ë¥¼ ë°˜í™˜
     /// </summary>
     /// <param name="a"></param>
     /// <param name="b"></param>
@@ -74,7 +74,7 @@ public class Point
     }
 
     /// <summary>
-    /// °´Ã¼°¡ Å¸ÀÔÀÌ Point Å¸ÀÔÀÌ°í ÁÂÇ¥°¡ °°À¸¸é true.
+    /// ê°ì²´ê°€ íƒ€ì…ì´ Point íƒ€ì…ì´ê³  ì¢Œí‘œê°€ ê°™ìœ¼ë©´ true.
     /// </summary>
     /// <param name="obj"></param>
     /// <returns></returns>
@@ -88,7 +88,7 @@ public class Point
         return false;
     }
     /// <summary>
-    /// Point Å¸ÀÔ³¢¸® ºñ±³ ÈÄ ÁÂÇ¥°¡ °°À¸¸é true.
+    /// Point íƒ€ì…ë¼ë¦¬ ë¹„êµ í›„ ì¢Œí‘œê°€ ê°™ìœ¼ë©´ true.
     /// </summary>
     /// <param name="p"></param>
     /// <returns></returns>
@@ -98,7 +98,7 @@ public class Point
     }
 
     /// <summary>
-    /// x¿Í y °ªÀ» XOR ¿¬»êÇÏ¿© ÇØ½Ã ÄÚµå¸¦ ¹İÈ¯ÇÕ´Ï´Ù.
+    /// xì™€ y ê°’ì„ XOR ì—°ì‚°í•˜ì—¬ í•´ì‹œ ì½”ë“œë¥¼ ë°˜í™˜í•©ë‹ˆë‹¤.
     /// </summary>
     /// <returns></returns>
     public override int GetHashCode()
@@ -106,7 +106,7 @@ public class Point
         return x ^ y;
     }
     /// <summary>
-    /// ÁÂÇ¥¸¦ ¹®ÀÚ¿­ ¹İÈ¯
+    /// ì¢Œí‘œë¥¼ ë¬¸ìì—´ ë°˜í™˜
     /// </summary>
     /// <returns></returns>
     public override string ToString()

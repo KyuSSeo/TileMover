@@ -1,21 +1,21 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 using System.Collections;
 using System.Collections.Generic;
 using static Unity.Cinemachine.CinemachineSplineRoll;
 using Unity.VisualScripting;
 
-//  Ç® °ü¸® ÄÁÆ®·Ñ·¯
+//  í’€ ê´€ë¦¬ ì»¨íŠ¸ë¡¤ëŸ¬
 public class ObjectPoolController : MonoBehaviour
 {
-    // Å° ±â¹İÀ¸·Î Ç®À» ÀúÀåÇÏ´Â µñ¼Å³Ê¸®
+    // í‚¤ ê¸°ë°˜ìœ¼ë¡œ í’€ì„ ì €ì¥í•˜ëŠ” ë”•ì…”ë„ˆë¦¬
     private static Dictionary<string, PoolData> pools = new Dictionary<string, PoolData>();
-    // ½Ì±ÛÅæ ÀÎ½ºÅÏ½º
+    // ì‹±ê¸€í†¤ ì¸ìŠ¤í„´ìŠ¤
     private static ObjectPoolController instance;
     private static ObjectPoolController Instance
     {
         get
         {
-            //  ÀÎ½ºÅÏ½º ¾øÀ¸¸é »ı¼ºÇÏ±â
+            //  ì¸ìŠ¤í„´ìŠ¤ ì—†ìœ¼ë©´ ìƒì„±í•˜ê¸°
             if (instance == null)
                 CreateSharedInstance();
             return instance;
@@ -24,7 +24,7 @@ public class ObjectPoolController : MonoBehaviour
 
     private void Awake()
     {
-        // Áßº¹ ÀÎ½ºÅÏ½º ¹æÁö
+        // ì¤‘ë³µ ì¸ìŠ¤í„´ìŠ¤ ë°©ì§€
         if (instance != null && instance != this)
             Destroy(this);
         else
@@ -32,7 +32,7 @@ public class ObjectPoolController : MonoBehaviour
     }
 
     #region Public
-    // ÇØ´ç Å°ÀÇ Ç®ÀÇ ÃÖ´ë °³¼ö¸¦ Àç¼³Á¤
+    // í•´ë‹¹ í‚¤ì˜ í’€ì˜ ìµœëŒ€ ê°œìˆ˜ë¥¼ ì¬ì„¤ì •
 
     public static void SetMaxCount(string key, int maxCount)
     {
@@ -42,10 +42,10 @@ public class ObjectPoolController : MonoBehaviour
         data.maxCount = maxCount;
     }
 
-    //  Ç® ÃÊ±âÈ­
+    //  í’€ ì´ˆê¸°í™”
     public static bool AddEntry(string key, GameObject prefab, int prepopulate, int maxCount)
     {
-        // ÀÌ¹Ì Á¸ÀçÇÏ¸é ½ÇÆĞ ¹İÈ¯
+        // ì´ë¯¸ ì¡´ì¬í•˜ë©´ ì‹¤íŒ¨ ë°˜í™˜
         if (pools.ContainsKey(key))
             return false;
 
@@ -55,14 +55,14 @@ public class ObjectPoolController : MonoBehaviour
         data.pool = new Queue<Poolable>(prepopulate);
         pools.Add(key, data);
 
-        // ÃÊ±â ¿ÀºêÁ§Æ®µéÀ» »ı¼º
+        // ì´ˆê¸° ì˜¤ë¸Œì íŠ¸ë“¤ì„ ìƒì„±
         for (int i = 0; i < prepopulate; ++i)
             Enqueue(CreateInstance(key, prefab));
-        //  Ç® »ı¼º ¼º°øÀ» ¹İÈ¯
+        //  í’€ ìƒì„± ì„±ê³µì„ ë°˜í™˜
         return true;
     }
 
-    //  Ç® Á¦°Å
+    //  í’€ ì œê±°
     public static void ClearEntry(string key)
     {
         if (!pools.ContainsKey(key))
@@ -70,38 +70,38 @@ public class ObjectPoolController : MonoBehaviour
 
         PoolData data = pools[key];
 
-        // Å¥¿¡¼­ ²¨³»¸ç ¿ÀºêÁ§Æ® Á¦°Å
+        // íì—ì„œ êº¼ë‚´ë©° ì˜¤ë¸Œì íŠ¸ ì œê±°
         while (data.pool.Count > 0)
         {
             Poolable obj = data.pool.Dequeue();
             GameObject.Destroy(obj.gameObject);
         }
-        // µñ¼Å³Ê¸®¿¡¼­ Á¦°Å
+        // ë”•ì…”ë„ˆë¦¬ì—ì„œ ì œê±°
         pools.Remove(key);
     }
 
-    // Ç® ¹İÈ¯, »ç¿ë Ã³¸®
+    // í’€ ë°˜í™˜, ì‚¬ìš© ì²˜ë¦¬
     public static void Enqueue(Poolable sender)
     {
-        // nullÀÌ°Å³ª ÀÌ¹Ì Ç® »óÅÂ°Å³ª Ç® Å°°¡ ¾øÀ» °æ¿ì
+        // nullì´ê±°ë‚˜ ì´ë¯¸ í’€ ìƒíƒœê±°ë‚˜ í’€ í‚¤ê°€ ì—†ì„ ê²½ìš°
         if (sender == null || sender.isPooled || !pools.ContainsKey(sender.key))
             return;
 
         PoolData data = pools[sender.key];
-        // ÃÖ´ë °³¼ö ÃÊ°ú ½Ã ¿ÀºêÁ§Æ® ÆÄ±«
+        // ìµœëŒ€ ê°œìˆ˜ ì´ˆê³¼ ì‹œ ì˜¤ë¸Œì íŠ¸ íŒŒê´´
         if (data.pool.Count >= data.maxCount)
         {
             GameObject.Destroy(sender.gameObject);
             return;
         }
-        // Å¥¿¡ Ãß°¡ÇÏ°í »óÅÂ º¯°æ
+        // íì— ì¶”ê°€í•˜ê³  ìƒíƒœ ë³€ê²½
         data.pool.Enqueue(sender);
         sender.isPooled = true;
         sender.transform.SetParent(Instance.transform);
         sender.gameObject.SetActive(false);
     }
 
-    // ¿ÀºêÁ§Æ®¸¦ Ç®¿¡¼­ ²¨³¿
+    // ì˜¤ë¸Œì íŠ¸ë¥¼ í’€ì—ì„œ êº¼ëƒ„
     public static Poolable Dequeue(string key)
     {
         if (!pools.ContainsKey(key))
@@ -109,11 +109,11 @@ public class ObjectPoolController : MonoBehaviour
 
         PoolData data = pools[key];
 
-        //  Ç®¿¡ »ç¿ëÇÒ ¿ÀºêÁ§Æ®°¡ ¸ğÀÚ¶ó¸é »ı¼ºÇÏ±â
+        //  í’€ì— ì‚¬ìš©í•  ì˜¤ë¸Œì íŠ¸ê°€ ëª¨ìë¼ë©´ ìƒì„±í•˜ê¸°
         if (data.pool.Count == 0)
             return CreateInstance(key, data.prefab);
 
-        // Å¥¿¡¼­ ²¨³»¼­ ¹İÈ¯
+        // íì—ì„œ êº¼ë‚´ì„œ ë°˜í™˜
         Poolable obj = data.pool.Dequeue();
         obj.isPooled = false;
         return obj;
@@ -121,7 +121,7 @@ public class ObjectPoolController : MonoBehaviour
     #endregion
 
     #region Private
-    // ½Ì±ÛÅæ ¿ÀºêÁ§Æ®¸¦ »ı¼º
+    // ì‹±ê¸€í†¤ ì˜¤ë¸Œì íŠ¸ë¥¼ ìƒì„±
     private static void CreateSharedInstance()
     {
         GameObject obj = new GameObject("GameObject Pool Controller");

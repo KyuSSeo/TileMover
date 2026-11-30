@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+ï»¿using System.Collections.Generic;
 using UnityEngine;
 
 public class TileHandleSelectState : BaseAbilityMenuState
@@ -40,7 +40,7 @@ public class TileHandleSelectState : BaseAbilityMenuState
 
     protected override void Cancel()
     {
-        Debug.Log("Cancel: CommandSelectionState·Î µ¹¾Æ°©´Ï´Ù.");
+        Debug.Log("Cancel: CommandSelectionStateë¡œ ëŒì•„ê°‘ë‹ˆë‹¤.");
         owner.ChangeState<CommandSelectionState>();
     }
 

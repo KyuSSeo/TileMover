@@ -1,4 +1,4 @@
-using UnityEngine;
+Ôªøusing UnityEngine;
 using System.Collections;
 using System.Collections.Generic;
 
@@ -26,13 +26,13 @@ public class CommandSelectionState : BaseAbilityMenuState
         Debug.Log("selection Confirm ");
         switch (abilityMenuPanelController.selection)
         {
-            case 0: // ¿Ãµø
+            case 0: // Ïù¥Îèô
                 owner.ChangeState<MoveToTargetState>();
                 break;
-            case 1: // «‡µø
+            case 1: // ÌñâÎèô
                 owner.ChangeState<CategorySelectionState>();
                 break;
-            case 2: // ¥Î±‚
+            case 2: // ÎåÄÍ∏∞
                 owner.ChangeState<SelectUnitState>();
                 break;
         }

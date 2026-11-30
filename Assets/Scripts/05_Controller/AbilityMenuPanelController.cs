@@ -1,4 +1,4 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 using UnityEngine.UI;
 using System.Collections;
 using System.Collections.Generic;
@@ -21,35 +21,35 @@ public class AbilityMenuPanelController : MonoBehaviour
 
     private void Awake()
     {
-        // Ç®¿¡ ¸Ş´º Ç×¸ñ ¹Ì¸® µî·Ï
+        // í’€ì— ë©”ë‰´ í•­ëª© ë¯¸ë¦¬ ë“±ë¡
         ObjectPoolController.AddEntry(EntryPoolKey, entryPrefab, MenuCount, int.MaxValue);
     }
 
-    // Ç®¿¡¼­ ²¨³»±â
+    // í’€ì—ì„œ êº¼ë‚´ê¸°
     private AbilityMenuEntry Dequeue()
     {
-        //  Ç®¿¡¼­ °¡Á®¿À±â
+        //  í’€ì—ì„œ ê°€ì ¸ì˜¤ê¸°
         Poolable p = ObjectPoolController.Dequeue(EntryPoolKey);
         AbilityMenuEntry entry = p.GetComponent<AbilityMenuEntry>();
 
-        //  ÆĞ³Î¿¡ Àû¿ëÇÏ±â
+        //  íŒ¨ë„ì— ì ìš©í•˜ê¸°
         entry.transform.SetParent(panel.transform, false);
         entry.transform.localScale = Vector3.one;
 
-        //  È°¼ºÈ­
+        //  í™œì„±í™”
         entry.gameObject.SetActive(true);
         entry.Reset();
         return entry;
     }
 
-    // Ç×¸ñÀ» Ç®¿¡ ¹İÈ¯ÇÏ±â
+    // í•­ëª©ì„ í’€ì— ë°˜í™˜í•˜ê¸°
     private void Enqueue(AbilityMenuEntry entry)
     {
         Poolable p = entry.GetComponent<Poolable>();
         ObjectPoolController.Enqueue(p);
     }
 
-    // ¸ğµç Ç×¸ñ ¹İÈ¯ ¹× ¸®½ºÆ® ºñ¿ì±â
+    // ëª¨ë“  í•­ëª© ë°˜í™˜ ë° ë¦¬ìŠ¤íŠ¸ ë¹„ìš°ê¸°
     private void Clear()
     {
         for (int i = menuEntries.Count - 1; i >= 0; --i)
@@ -57,16 +57,16 @@ public class AbilityMenuPanelController : MonoBehaviour
         menuEntries.Clear();
     }
 
-    // ÃÊ±â ¼³Á¤ 
+    // ì´ˆê¸° ì„¤ì • 
     private void Start()
     {
-        //  ºñÈ°¼ºÈ­, ¼û±â±â
+        //  ë¹„í™œì„±í™”, ìˆ¨ê¸°ê¸°
         panel.SetPosition(HideKey, false);
         menuCanvas.SetActive(false);
         resultCanvus.SetActive(false);
     }
 
-    // ÆĞ³Î À§Ä¡ ÀüÈ¯ ¾Ö´Ï¸ŞÀÌ¼Ç
+    // íŒ¨ë„ ìœ„ì¹˜ ì „í™˜ ì• ë‹ˆë©”ì´ì…˜
     Tweener TogglePos(string pos)
     {
         Tweener t = panel.SetPosition(pos, true);
@@ -75,27 +75,27 @@ public class AbilityMenuPanelController : MonoBehaviour
         return t;
     }
 
-    // ¼±ÅÃ Ç×¸ñ º¯°æ
+    // ì„ íƒ í•­ëª© ë³€ê²½
     private bool SetSelection(int value)
     {
-        //  Àá±ä Ç×¸ñÀº ¼±ÅÃ ºÒ°¡´É
+        //  ì ê¸´ í•­ëª©ì€ ì„ íƒ ë¶ˆê°€ëŠ¥
         if (menuEntries[value].IsLocked)
             return false;
 
-        // ±âÁ¸ ¼±ÅÃ ÇØÁ¦
+        // ê¸°ì¡´ ì„ íƒ í•´ì œ
         if (selection >= 0 && selection < menuEntries.Count)
             menuEntries[selection].IsSelected = false;
 
         selection = value;
 
-        // »õ Ç×¸ñ ¼±ÅÃ
+        // ìƒˆ í•­ëª© ì„ íƒ
         if (selection >= 0 && selection < menuEntries.Count)
             menuEntries[selection].IsSelected = true;
 
         return true;
     }
 
-    // ´ÙÀ½ ¼±ÅÃ Ç×¸ñÀ¸·Î ÀÌµ¿
+    // ë‹¤ìŒ ì„ íƒ í•­ëª©ìœ¼ë¡œ ì´ë™
     public void Next()
     {
         for (int i = selection + 1; i < selection + menuEntries.Count; ++i)
@@ -106,7 +106,7 @@ public class AbilityMenuPanelController : MonoBehaviour
         }
     }
 
-    // ÀÌÀü ¼±ÅÃ Ç×¸ñÀ¸·Î ÀÌµ¿
+    // ì´ì „ ì„ íƒ í•­ëª©ìœ¼ë¡œ ì´ë™
     public void Previous()
     {
         for (int i = selection - 1 + menuEntries.Count; i > selection; --i)
@@ -117,14 +117,14 @@ public class AbilityMenuPanelController : MonoBehaviour
         }
     }
 
-    // ¸Ş´º Ç¥½Ã
+    // ë©”ë‰´ í‘œì‹œ
     public void MenuShow(string title, List<string> options)
     {
-        // ¸Ş´º Äµ¹ö½º È°¼ºÈ­
+        // ë©”ë‰´ ìº”ë²„ìŠ¤ í™œì„±í™”
         menuCanvas.SetActive(true);
         Clear();
         menuTitleLabel.text = title;
-        // Ç×¸ñ »ı¼º ¹× ÃÊ±âÈ­
+        // í•­ëª© ìƒì„± ë° ì´ˆê¸°í™”
         for (int i = 0; i < options.Count; ++i)
         {
             AbilityMenuEntry entry = Dequeue();
@@ -141,25 +141,25 @@ public class AbilityMenuPanelController : MonoBehaviour
         resultLabel.text = name;
     }
 
-    //  Àá±İ ¼³Á¤
+    //  ì ê¸ˆ ì„¤ì •
     public void SetLocked(int index, bool value)
     {
         if (index < 0 || index >= menuEntries.Count)
             return;
 
-        // ¼±ÅÃ ÁßÀÎ Ç×¸ñÀÌ Àá±â¸é ´ÙÀ½ Ç×¸ñÀ¸·Î ÀÌµ¿
+        // ì„ íƒ ì¤‘ì¸ í•­ëª©ì´ ì ê¸°ë©´ ë‹¤ìŒ í•­ëª©ìœ¼ë¡œ ì´ë™
         menuEntries[index].IsLocked = value;
         if (value && selection == index)
             Next();
     }
 
-    // ¸Ş´º ¼û±â±â
+    // ë©”ë‰´ ìˆ¨ê¸°ê¸°
     public void MenuHide()
     {
         Tweener t = TogglePos(HideKey);
         t.easingControl.completedEvent += delegate (object sender, System.EventArgs e)
         {
-            //  ºñÈ°¼ºÈ­
+            //  ë¹„í™œì„±í™”
             if (panel.CurrentPosition == panel[HideKey])
             {
                 Clear();

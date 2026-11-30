@@ -1,7 +1,7 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 using UnityEngine.Experimental.GlobalIllumination;
 
-// À¯´Ö
+// ìœ ë‹›
 public class Unit : PlaceObject
 {
     public override void Place(Tile target)

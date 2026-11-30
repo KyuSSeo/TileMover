@@ -1,4 +1,4 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 
 public class PlaceObject : MonoBehaviour
 {
@@ -10,7 +10,7 @@ public class PlaceObject : MonoBehaviour
         ObjectRemoved();
     }
 
-    // Å¸ÀÏ ¹èÄ¡(Á¡À¯)
+    // íƒ€ì¼ ë°°ì¹˜(ì ìœ )
     public virtual void Place(Tile target)
     {
         if (tile != null && tile.content == gameObject)
@@ -21,14 +21,14 @@ public class PlaceObject : MonoBehaviour
         if (target != null)
             target.content = gameObject;
     }
-    // À¯´Ö ÆÄ±«
+    // ìœ ë‹› íŒŒê´´
     public void DestroyObj()
     {
         ObjectRemoved();
         Destroy(gameObject);
     }
 
-    // Å¸ÀÏ Á¡À¯ÁßÀÎ À¯´Ö Á¦°Å½Ã Å¸ÀÏÁ¤º¸ °»½Å
+    // íƒ€ì¼ ì ìœ ì¤‘ì¸ ìœ ë‹› ì œê±°ì‹œ íƒ€ì¼ì •ë³´ ê°±ì‹ 
     public virtual void ObjectRemoved()
     {
         if (tile != null && tile.content == gameObject)
@@ -37,7 +37,7 @@ public class PlaceObject : MonoBehaviour
         }
     }
 
-    // Å¸ÀÏ À§ À§Ä¡, ¹æÇâ Á¶Á¤
+    // íƒ€ì¼ ìœ„ ìœ„ì¹˜, ë°©í–¥ ì¡°ì •
     public void DirMatch()
     {
         transform.localPosition = tile.center + new Vector3(0, 0, 0);

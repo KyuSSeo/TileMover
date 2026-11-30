@@ -1,9 +1,9 @@
-using System;
+ï»¿using System;
 using Unity.Behavior;
 
 [BlackboardEnum]
 public enum EnemyState
 {
-	Acting ,	// Çàµ¿Áß
-	Waiting,	// »ó´ë ÅÏ
+	Acting ,	// í–‰ë™ì¤‘
+	Waiting,	// ìƒëŒ€ í„´
 }

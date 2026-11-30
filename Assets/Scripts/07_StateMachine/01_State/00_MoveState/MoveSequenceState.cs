@@ -1,7 +1,7 @@
-using System.Collections;
+ï»¿using System.Collections;
 
 
-//  ÀÌµ¿ ¸í·ÉÀ» °áÁ¤Áö¾úÀ» ¶§, ÀÌµ¿ÇÏ´Â Áß ÀÔ·Â¹æÁö
+//  ì´ë™ ëª…ë ¹ì„ ê²°ì •ì§€ì—ˆì„ ë•Œ, ì´ë™í•˜ëŠ” ì¤‘ ì…ë ¥ë°©ì§€
 public class MoveSequenceState : TurnState
 {
     public override void Enter()
@@ -19,7 +19,7 @@ public class MoveSequenceState : TurnState
         turn.hasUnitMoved = true;
         if (isGameEnd == true)
         {
-            // ÀÌµ¿ ¿Ï·á½Ã °ÔÀÓÁ¾·á·Î ÀüÀÌ
+            // ì´ë™ ì™„ë£Œì‹œ ê²Œì„ì¢…ë£Œë¡œ ì „ì´
             owner.ChangeState<GameEndState>();
         }
         else

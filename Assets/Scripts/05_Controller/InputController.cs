@@ -1,4 +1,4 @@
-using System;
+Ôªøusing System;
 using UnityEngine;
 
 public class InputController : MonoBehaviour
@@ -142,12 +142,12 @@ public class InputController : MonoBehaviour
             PlaceObject selectedUnit = hit.collider.GetComponent<PlaceObject>();
             if (selectedUnit != null) 
             {
-                Debug.Log($"¿Ø¥÷ º±≈√: {selectedUnit.tile.pos}");
+                Debug.Log($"Ïú†Îãõ ÏÑ†ÌÉù: {selectedUnit.tile.pos}");
             }
             Tile hitTile = hit.collider.GetComponent<Tile>();
             if (hitTile != null)
             {
-                Debug.Log($"≈∏¿œ º±≈√: {hitTile.pos}");
+                Debug.Log($"ÌÉÄÏùº ÏÑ†ÌÉù: {hitTile.pos}");
                 tileClickEvent?.Invoke(this, new InfoEventArgs<Point>(hitTile.pos));
             }
         }

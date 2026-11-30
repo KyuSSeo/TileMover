@@ -1,4 +1,4 @@
-using System.Collections;
+ï»¿using System.Collections;
 using UnityEngine;
 
 
@@ -24,30 +24,30 @@ public class InitState : TurnState
     {
         for (int i = 0; i < mapData.spawnPoints.Count; i++)
         {
-            // ÁÂÇ¥ ¼³Á¤
+            // ì¢Œí‘œ ì„¤ì •
             int x = (int)mapData.spawnPoints[i].x;
             int y = (int)mapData.spawnPoints[i].z;
             Point pos = new Point(x, y);
             Tile targetTile = board.GetTile(pos);
 
-            // À¯´Ö ¹èÄ¡
+            // ìœ ë‹› ë°°ì¹˜
             if (targetTile == null || targetTile.content != null)
             {
-                Debug.LogWarning($"Áßº¹ ¹èÄ¡ ¶Ç´Â Àß¸øµÈ Å¸ÀÏ ({x}, {y})");
+                Debug.LogWarning($"ì¤‘ë³µ ë°°ì¹˜ ë˜ëŠ” ì˜ëª»ëœ íƒ€ì¼ ({x}, {y})");
                 continue;
             }
-            // À¯´Ö ¿ÀºêÁ§Æ® »ı¼º
+            // ìœ ë‹› ì˜¤ë¸Œì íŠ¸ ìƒì„±
             GameObject instance = Instantiate(owner.charactor) as GameObject;
 
             Unit unit = instance.GetComponent<Unit>();
             unit.Place(board.GetTile(pos));
             unit.DirMatch();
 
-            // ÀÌµ¿°Å¸® ¼³Á¤
+            // ì´ë™ê±°ë¦¬ ì„¤ì •
             Movement moveRange = instance.GetComponent<WalkMovement>();
             moveRange.range = (int)mapData.spawnPoints[i].y;
 
-            // ÅÏ ¸ñ·Ï¿¡ Ãß°¡
+            // í„´ ëª©ë¡ì— ì¶”ê°€
             units.Add(unit);
         }
     }

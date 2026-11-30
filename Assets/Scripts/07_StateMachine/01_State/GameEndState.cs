@@ -1,11 +1,11 @@
-using Unity.VisualScripting;
+ï»¿using Unity.VisualScripting;
 using UnityEngine;
 
 public class GameEndState : TurnState
 {
     public override void Enter()
     {
-        Debug.Log("°ÔÀÓÁ¾·á »óÅÂ ÁøÀÔ");
+        Debug.Log("ê²Œì„ì¢…ë£Œ ìƒíƒœ ì§„ì…");
         abilityMenuPanelController.ResultShow("Game End");
     }
 }

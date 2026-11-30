@@ -1,11 +1,11 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class TileActionState : TurnState
 {
     TileObjectHandler handler;
-    List<Tile> tiles; // ¼±ÅÃµÈ Å¸ÀÏ Ç¥½Ã¿ë ¸®½ºÆ®
+    List<Tile> tiles; // ì„ íƒëœ íƒ€ì¼ í‘œì‹œìš© ë¦¬ìŠ¤íŠ¸
 
     public override void Enter()
     {

@@ -1,4 +1,4 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 using System.Collections;
 using System.Collections.Generic;
 
@@ -19,7 +19,7 @@ public class CategorySelectionState : BaseAbilityMenuState
         abilityMenuPanelController.MenuShow(menuTitle, menuOptions);
     }
 
-    // ¿©±â¿¡¼­ Çàµ¿ÀÇ ´ëºĞ·ù¸¦ Ãß°¡ÇÕ´Ï´Ù.
+    // ì—¬ê¸°ì—ì„œ í–‰ë™ì˜ ëŒ€ë¶„ë¥˜ë¥¼ ì¶”ê°€í•©ë‹ˆë‹¤.
     protected override void Confirm()
     {
         Debug.Log("Category Confirm");

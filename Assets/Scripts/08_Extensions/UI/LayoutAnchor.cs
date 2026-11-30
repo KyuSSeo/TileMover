@@ -1,29 +1,29 @@
-using DG.Tweening;
+ï»¿using DG.Tweening;
 using UnityEngine;
 
 public class LayoutAnchor : MonoBehaviour
 {
-    //  ±â¹İÀÌ µÇ´Â RectTransform
+    //  ê¸°ë°˜ì´ ë˜ëŠ” RectTransform
     RectTransform myRT;
     RectTransform parentRT;
 
 
-    //  ÃÊ±âÈ­
+    //  ì´ˆê¸°í™”
     private void Awake() => Init();
     private void Init()
     {
         myRT = transform as RectTransform;
         parentRT = transform.parent as RectTransform;
         if (parentRT == null)
-            Debug.Log("ºÎ¸ğ ±¸¼º ¿ä¼Ò ºÎÁ·", gameObject);
+            Debug.Log("ë¶€ëª¨ êµ¬ì„± ìš”ì†Œ ë¶€ì¡±", gameObject);
     }
 
-    //  ÁÖ¾îÁø TextAnchor ¸¦ ±âÁØÀ¸·Î »ó´ë ÁÂÇ¥ ±¸ÇÏ±â
+    //  ì£¼ì–´ì§„ TextAnchor ë¥¼ ê¸°ì¤€ìœ¼ë¡œ ìƒëŒ€ ì¢Œí‘œ êµ¬í•˜ê¸°
     private Vector2 GetPosition(RectTransform rt, TextAnchor anchor)
     {
         Vector2 retValue = Vector2.zero;
 
-        //  XÁÂÇ¥ È®ÀÎ
+        //  Xì¢Œí‘œ í™•ì¸
         switch (anchor)
         {
             case TextAnchor.LowerCenter:
@@ -37,7 +37,7 @@ public class LayoutAnchor : MonoBehaviour
                 retValue.x += rt.rect.width;
                 break;
         }
-        //  YÁÂÇ¥ È®ÀÎ
+        //  Yì¢Œí‘œ í™•ì¸
         switch (anchor)
         {
             case TextAnchor.MiddleLeft:
@@ -58,44 +58,44 @@ public class LayoutAnchor : MonoBehaviour
 
     public Vector2 AnchorPosition(TextAnchor myAnchor, TextAnchor parentAnchor, Vector2 offset)
     {
-        //  ±âÁØ À§Ä¡
+        //  ê¸°ì¤€ ìœ„ì¹˜
         Vector2 myOffset = GetPosition(myRT, myAnchor);
 
-        //  ºÎ¸ğ ±âÁØ À§Ä¡
+        //  ë¶€ëª¨ ê¸°ì¤€ ìœ„ì¹˜
         Vector2 parentOffset = GetPosition(parentRT, parentAnchor);
 
-        //  ¾ŞÄ¿ Áß½É
+        //  ì•µì»¤ ì¤‘ì‹¬
         Vector2 anchorCenter = new Vector2(
             Mathf.Lerp(myRT.anchorMin.x, myRT.anchorMax.x, myRT.pivot.x),
             Mathf.Lerp(myRT.anchorMin.y, myRT.anchorMax.y, myRT.pivot.y)
             );
 
-        //  ¾ŞÄ¿ À§Ä¡ º¸Á¤
+        //  ì•µì»¤ ìœ„ì¹˜ ë³´ì •
         Vector2 myAnchorOffset = new Vector2(
             parentRT.rect.width * anchorCenter.x,
             parentRT.rect.height * anchorCenter.y
             );
 
-        //  ÇÇ¹ş º¸Á¤
+        //  í”¼ë²— ë³´ì •
         Vector2 myPivotOffset = new Vector2(
             myRT.rect.width * myRT.pivot.x,
             myRT.rect.height * myRT.pivot.y
             );
 
-        //  ÃÖÁ¾ À§Ä¡ ¼±Á¤
+        //  ìµœì¢… ìœ„ì¹˜ ì„ ì •
         Vector2 pos = parentOffset - myAnchorOffset - myOffset + myPivotOffset + offset;
         pos.x = Mathf.RoundToInt(pos.x);
         pos.y = Mathf.RoundToInt(pos.y);
 
         return pos;
     }
-    //  UI ¼ø°£ ¹èÄ¡, ºÎ¸ğÀÇ ¾ŞÄ¿ ±âÁØ À§Ä¡·Î Áï½Ã ÀÌµ¿
+    //  UI ìˆœê°„ ë°°ì¹˜, ë¶€ëª¨ì˜ ì•µì»¤ ê¸°ì¤€ ìœ„ì¹˜ë¡œ ì¦‰ì‹œ ì´ë™
     public void SnapToAnchorPosition(TextAnchor myAnchor, TextAnchor parentAnchor, Vector2 offset)
     {
         myRT.anchoredPosition = AnchorPosition(myAnchor, parentAnchor, offset);
     }
 
-    //  UI ¾Ö´Ï¸ŞÀÌ¼Ç ¹èÄ¡, ºÎ¸ğÀÇ ¾ŞÄ¿ ±âÁØ À§Ä¡·Î ºÎµå·´°Ô ÀÌµ¿
+    //  UI ì• ë‹ˆë©”ì´ì…˜ ë°°ì¹˜, ë¶€ëª¨ì˜ ì•µì»¤ ê¸°ì¤€ ìœ„ì¹˜ë¡œ ë¶€ë“œëŸ½ê²Œ ì´ë™
     public Tweener MoveToAnchorPosition(TextAnchor myAnchor, TextAnchor parentAnchor, Vector2 offset)
     {
         return myRT.AnchorTo(AnchorPosition(myAnchor, parentAnchor, offset));

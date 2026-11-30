@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+ï»¿using System.Collections.Generic;
 using System.IO;
 using UnityEditor;
 using UnityEngine;
@@ -109,7 +109,7 @@ public class MapCreate : MonoBehaviour
         AssetDatabase.CreateAsset(board, fileName);
     }
 
-    //  ºÒ·¯¿À±â
+    //  ë¶ˆëŸ¬ì˜¤ê¸°
     public void Load()
     {
         Clear();
@@ -133,7 +133,7 @@ public class MapCreate : MonoBehaviour
             foreach (Vector3 v in mapData.PlaceObject)
             {
                 Point p = new Point((int)v.x, (int)v.z);
-                CreateUnit(p); // ÇØ´ç À§Ä¡¿¡ À¯´Ö »ı¼º
+                CreateUnit(p); // í•´ë‹¹ ìœ„ì¹˜ì— ìœ ë‹› ìƒì„±
             }
         }
     }
@@ -249,7 +249,7 @@ public class MapCreate : MonoBehaviour
             DestroyImmediate(t.gameObject);
         }
     }
-    // ¸Ê ÀüÃ¼ »ı¼º ¹× ·£´ı Å¸ÀÔ Àû¿ë
+    // ë§µ ì „ì²´ ìƒì„± ë° ëœë¤ íƒ€ì… ì ìš©
     public void GenerateMap()
     {
         Clear();
@@ -260,10 +260,10 @@ public class MapCreate : MonoBehaviour
             {
                 Point p = new Point(x, y);
 
-                // Å¸ÀÏ »ı¼º
+                // íƒ€ì¼ ìƒì„±
                 GrowSingle(p);
 
-                // ·£´ı Å¸ÀÏ Å¸ÀÔ Àû¿ë
+                // ëœë¤ íƒ€ì¼ íƒ€ì… ì ìš©
                 if (tiles.ContainsKey(p))
                 {
                     Tile t = tiles[p];
@@ -273,7 +273,7 @@ public class MapCreate : MonoBehaviour
         }
     }
 
-    //  ¸Ê ÀúÀå
+    //  ë§µ ì €ì¥
     public void CreateSaveDirectory()
     {
         string filePath = Application.dataPath + "/Resources";
